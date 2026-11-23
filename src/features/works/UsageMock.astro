@@ -1,0 +1,39 @@
+---
+// Agent Usage 是選單列 App，沒有網頁截圖：用介面示意畫出用量面板
+const bars = [
+  { label: 'Claude 5h', value: 46 },
+  { label: 'Codex 5h', value: 71 },
+  { label: 'Claude 7d', value: 40 },
+];
+---
+<div class="media mac" aria-hidden="true"><div class="mbar"><span></span><span class="mi on">46%</span><span>Wi‑Fi</span><span>14:32</span></div><div class="drop meter"><b class="dh">Agent Usage</b>{bars.map((b) => <div class="bar"><span>{b.label}</span><i style={`--v:${b.value}%`}></i><b>{b.value}%</b></div>)}<small>額度 2 小時 13 分後重置</small></div></div>
+
+<style>
+.mac{background:radial-gradient(120% 90% at 70% 0%,#2a3358 0%,#141a2c 55%,#0f1322 100%)}
+.mbar{position:absolute;inset:0 0 auto;height:28px;display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:0 14px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px);font-family:var(--mono);font-size:12px;color:#cfd5e6}
+.mbar span:first-child{margin-right:auto;width:12px;height:12px;border-radius:50%;background:#cfd5e6;opacity:.8}
+.mbar .on{color:var(--ink);background:var(--key);border-radius:5px;padding:1px 7px;font-weight:700}
+.bar{display:grid;grid-template-columns:5.5em 1fr 3em;gap:12px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.bar i{height:10px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--v);background:var(--cool);border-radius:inherit}
+.bar b{color:var(--paper);text-align:right;font-variant-numeric:tabular-nums}
+.meter .bar i::after{width:0;transition:width 1.4s var(--ease)}
+.meter.on .bar i::after{width:var(--v)}
+.drop{position:absolute;top:36px;right:12px;width:min(78%,340px);display:grid;gap:12px;padding:16px 18px;border-radius:12px;background:rgba(18,23,39,.94);border:1px solid #34405f;box-shadow:0 24px 50px -12px rgba(0,0,0,.7)}
+.drop .bar{grid-template-columns:6.5em 1fr 3em}
+.drop .dh{font-size:13px;color:var(--paper)}
+.drop small{font-family:var(--mono);font-size:12px;color:var(--dim)}
+</style>
+
+<script>
+  // 面板捲進畫面時，用量條才長出來
+  const meters = document.querySelectorAll('.meter');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    meters.forEach((m) => m.classList.add('on'));
+  } else {
+    const mo = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('on'); mo.unobserve(e.target); }
+    }, { threshold: 0.5 });
+    meters.forEach((m) => mo.observe(m));
+  }
+</script>

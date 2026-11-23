@@ -1,0 +1,39 @@
+/* 版面概念：一台夜裡的鍵盤。上方是會落下的字塊（打字遊戲），往下是作品索引與經歷紀錄。單一深色外觀。 */
+:root{
+  --ink:#0b0e17;       /* 底色：深藍黑 */
+  --ink-2:#121727;     /* 次層 */
+  --paper:#e8ebf4;     /* 主文字 */
+  --dim:#8a92ab;       /* 次文字 */
+  --line:#232a40;      /* 分隔線 */
+  --key:#ffd23f;       /* 鍵帽黃：唯一強調色 */
+  --cool:#6f8bff;      /* 次強調：只用在連結與狀態 */
+  --display:"Bricolage Grotesque","Noto Sans TC",system-ui,sans-serif;
+  --text:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--text);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--key);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--key);outline-offset:3px;border-radius:2px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+.mono{font-family:var(--mono)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--key);color:var(--ink);padding:6px 12px;z-index:50}
+.skip:focus{left:16px}
+
+/* 進場：靜止時就看得到，只在支援 scroll-driven 時加位移 */
+@supports (animation-timeline: view()){
+  .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes rise{from{transform:translateY(40px);opacity:.25}to{transform:none;opacity:1}}
+}
+@keyframes blink{50%{opacity:.25}}
+@keyframes talk{0%,100%{transform:scaleY(.35)}30%{transform:scaleY(1)}55%{transform:scaleY(.6)}75%{transform:scaleY(.9)}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}

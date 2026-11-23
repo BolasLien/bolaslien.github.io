@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+const title = 'Bolas Lien 作品集';
+const description = 'Bolas Lien 的作品集：前端工程師，做過遊戲，現在帶著 AI agent 做產品。';
+const ogDescription = '前端工程師，做過遊戲，現在帶著 AI agent 做產品。';
+const ogImage = new URL('/og.png', Astro.site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Bolas Lien',
+  jobTitle: 'Frontend Engineer',
+  url: 'https://bolaslien.github.io/',
+  sameAs: ['https://github.com/BolasLien', 'https://www.linkedin.com/in/bolaslien/', 'https://bolaslien.com'],
+};
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <meta name="theme-color" content="#0b0e17">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="canonical" href={new URL('/', Astro.site).href}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={ogDescription}>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content={new URL('/', Astro.site).href}>
+    <meta property="og:image" content={ogImage}>
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

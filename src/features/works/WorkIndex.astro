@@ -1,0 +1,96 @@
+---
+import { kindLabel, projects } from './projects';
+
+const filters = [
+  { id: 'f-all', key: 'all', label: '全部' },
+  { id: 'f-own', key: 'own', label: '個人專案' },
+  { id: 'f-work', key: 'job', label: '公司專案' },
+];
+---
+<div class="index">
+  <div class="filters" role="group" aria-label="篩選作品">
+    {filters.map((f, i) => <button type="button" id={f.id} aria-pressed={i === 0 ? 'true' : 'false'} data-k={f.key}>{f.label}</button>)}
+  </div>
+  <ul class="idx" id="idx">
+    {projects.map((p) => {
+      const inner = (
+        <Fragment>
+          <span class="y">{p.year}</span>
+          <span class="t">{p.title}{p.role && <span class="role">{p.role}</span>}{p.note && <small>{p.note}</small>}</span>
+          <span class="k2">{kindLabel[p.kind]}</span>
+        </Fragment>
+      );
+      return (
+        <li data-k={p.kind}>
+          {p.href
+            ? <a href={p.href} target="_blank" rel="noopener" data-img={p.preview}>{inner}</a>
+            : <div class="na">{inner}</div>}
+        </li>
+      );
+    })}
+  </ul>
+</div>
+<div class="peek" id="peek" aria-hidden="true"><img alt="" id="peekImg"></div>
+
+<style>
+.index{margin-top:clamp(80px,10vw,130px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--dim);background:transparent;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:6px 12px;cursor:pointer;transition:color .2s,border-color .2s,transform .15s}
+.filters button:hover{color:var(--paper);border-color:var(--dim)}
+.filters button:active{transform:translateY(2px)}
+.filters button[aria-pressed="true"]{background:var(--key);color:var(--ink);border-color:#b8941a}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.idx li{border-bottom:1px solid var(--line)}
+.idx a,.idx .na{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:clamp(14px,2vw,22px) 0;text-decoration:none;position:relative}
+.idx .y{font-family:var(--mono);font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.idx .t{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,3.4vw,2.6rem);letter-spacing:-.015em;line-height:1.1;transition:transform .5s var(--ease),color .3s}
+.idx .role{display:inline-block;vertical-align:middle;margin-left:.6em;padding:2px 8px;border:1px solid var(--key);border-radius:99px;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.02em;color:var(--key);line-height:1.4;white-space:nowrap}
+.idx .t small{display:block;font-family:var(--text);font-weight:400;font-size:clamp(.85rem,1.2vw,1rem);color:var(--dim);letter-spacing:0;margin-top:4px}
+.idx .k2{font-family:var(--mono);font-size:12px;color:var(--dim);text-align:right}
+.idx a:hover .t{transform:translateX(12px);color:var(--key)}
+.idx li[hidden]{display:none}
+.peek{position:fixed;left:0;top:0;width:min(30vw,380px);aspect-ratio:16/10;border-radius:10px;overflow:hidden;pointer-events:none;z-index:15;opacity:0;transform:translate3d(-50%,-50%,0) scale(.85);transition:opacity .25s,transform .35s var(--ease);background:var(--ink-2);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.peek.on{opacity:1}
+.peek img{width:100%;height:100%;object-fit:cover;object-position:top left}
+@media (max-width:900px){
+  .peek{display:none}
+}
+@media (max-width:560px){
+  .idx a,.idx .na{grid-template-columns:3.2rem minmax(0,1fr)}
+  .idx .k2{grid-column:2;text-align:left}
+}
+</style>
+
+<script>
+  // 作品篩選
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+  const rows = [...document.querySelectorAll<HTMLLIElement>('#idx li')];
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      for (const x of buttons) x.setAttribute('aria-pressed', String(x === b));
+      const k = b.dataset.k;
+      for (const r of rows) r.hidden = !(k === 'all' || r.dataset.k === k);
+    });
+  }
+
+  // 索引滑過時跟著游標的預覽
+  const peek = document.getElementById('peek');
+  const pimg = document.getElementById('peekImg') as HTMLImageElement | null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (peek && pimg && matchMedia('(hover:hover) and (min-width:901px)').matches && !reduce) {
+    let px = 0, py = 0, tx = 0, ty = 0, on = false, looping = false;
+    document.querySelectorAll<HTMLAnchorElement>('#idx a[data-img]').forEach((a) => {
+      a.addEventListener('mouseenter', () => { pimg.src = a.dataset.img ?? ''; peek.classList.add('on'); on = true; });
+      a.addEventListener('mouseleave', () => { peek.classList.remove('on'); on = false; });
+    });
+    const loop = () => {
+      px += (tx - px) * 0.14; py += (ty - py) * 0.14;
+      peek.style.transform = `translate3d(${px - 190}px,${py - 120}px,0) scale(${on ? 1 : 0.85})`;
+      if (on || Math.abs(tx - px) > 0.5) requestAnimationFrame(loop); else looping = false;
+    };
+    addEventListener('mousemove', (e) => {
+      tx = e.clientX + 180; ty = e.clientY;
+      if (!looping) { looping = true; requestAnimationFrame(loop); }
+    });
+  }
+</script>

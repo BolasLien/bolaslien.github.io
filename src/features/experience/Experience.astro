@@ -1,0 +1,38 @@
+---
+import SectionHeading from '../shared/SectionHeading.astro';
+import { about, jobs } from './experience';
+---
+<section class="sec gut" id="log" aria-labelledby="log-h">
+  <div class="wrap">
+    <SectionHeading id="log-h" title="經歷" range="2013 — 2026" />
+    <div class="log">
+      {jobs.map((j) => (
+        <div class="r rise"><span class="when">{j.when}</span><h3>{j.title}<span>{j.company}</span></h3><ul>{j.points.map((p) => <li>{p}</li>)}</ul></div>
+      ))}
+    </div>
+    <div class="about">
+      {about.map((a) => (
+        <div class="rise"><h3>{a.heading}</h3><p>{a.body}{a.link && <a href={a.link.href} target="_blank" rel="noopener">{a.link.label}</a>}</p></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding-block:clamp(72px,12vw,150px) 0}
+.log{display:grid;gap:0}
+.log .r{display:grid;grid-template-columns:11rem minmax(0,1fr) minmax(0,1.2fr);gap:12px 32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.log .when{font-family:var(--mono);font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.log h3{margin:0;font-size:clamp(1.1rem,1.8vw,1.35rem);font-weight:700}
+.log h3 span{display:block;font-weight:400;font-size:.85em;color:var(--dim)}
+.log ul{margin:0;padding-left:1.1em;color:#c3c8d8;font-size:15px}
+.log li{margin:0 0 4px}
+.log li::marker{color:var(--dim)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:clamp(40px,6vw,72px)}
+.about h3{margin:0 0 6px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--key);font-weight:700}
+.about p{margin:0;color:#c3c8d8;font-size:15px}
+@media (max-width:900px){
+  .log .r{grid-template-columns:minmax(0,1fr)}
+  .about{grid-template-columns:minmax(0,1fr)}
+}
+</style>

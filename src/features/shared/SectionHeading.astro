@@ -1,0 +1,30 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  range: string;
+}
+const { id, title, range } = Astro.props;
+---
+<div class="sh"><h2 id={id}>{title}</h2><span>{range}</span></div>
+
+<style>
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:clamp(28px,4vw,48px);flex-wrap:wrap}
+.sh h2{display:inline-block;transition:transform .25s var(--ease),color .25s;}
+.sh.press h2{animation:keydown .45s var(--ease)}
+@keyframes keydown{0%{transform:translateY(0)}35%{transform:translateY(10px);color:var(--key)}100%{transform:translateY(0)}}
+.sh h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,6vw,4.4rem);letter-spacing:-.02em;line-height:1}
+.sh span{font-family:var(--mono);font-size:12px;color:var(--dim)}
+</style>
+
+<script>
+  // 區塊標題進場時按一下
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('press'); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.8 });
+    document.querySelectorAll('.sh').forEach((h) => io.observe(h));
+  }
+</script>

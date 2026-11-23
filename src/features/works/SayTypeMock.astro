@@ -1,0 +1,17 @@
+---
+// SayType 是 Mac App，沒有網頁截圖：用介面示意畫出錄音中的狀態
+---
+<div class="media mac" aria-hidden="true"><div class="mbar"><span></span><span class="mi on">●</span><span>Wi‑Fi</span><span>14:32</span></div><div class="hudpill"><span class="rec"></span><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 15 C8 15 10 6 16 6 S24 26 30 26 S38 3 46 3 S54 28 62 28 S70 10 78 10 S86 20 94 20 S104 8 110 8 S116 15 120 15"/></svg><span>聆聽中</span></div><p class="said">幫我把剛剛講的整理成通順的句子<span class="caret"></span></p></div>
+
+<style>
+.mac{background:radial-gradient(120% 90% at 70% 0%,#2a3358 0%,#141a2c 55%,#0f1322 100%)}
+.mbar{position:absolute;inset:0 0 auto;height:28px;display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:0 14px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px);font-family:var(--mono);font-size:12px;color:#cfd5e6}
+.mbar span:first-child{margin-right:auto;width:12px;height:12px;border-radius:50%;background:#cfd5e6;opacity:.8}
+.mbar .on{color:var(--ink);background:var(--key);border-radius:5px;padding:1px 7px;font-weight:700}
+.hudpill{white-space:nowrap;position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:99px;background:rgba(11,14,23,.85);border:1px solid #34405f;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);font-size:14px}
+.hudpill svg{width:110px;height:28px}
+.hudpill path{fill:none;stroke:var(--key);stroke-width:2.4;stroke-linecap:round;transform-origin:center;animation:talk 1.6s ease-in-out infinite}
+.rec{width:10px;height:10px;border-radius:50%;background:#ff6b6b;animation:blink 1.2s infinite}
+.said{position:absolute!important;left:8%;right:8%;bottom:12%;margin:0!important;padding:12px 14px;border-radius:8px;background:#e8ebf4;color:var(--ink)!important;font-size:clamp(13px,1.3vw,16px)}
+.caret{display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.2em;background:currentColor;animation:blink 1s steps(1) infinite}
+</style>

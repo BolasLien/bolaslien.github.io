@@ -1,0 +1,30 @@
+---
+const facebook = 'https://www.facebook.com/profile.php?id=61589776693252';
+const links = [
+  { label: 'GitHub', href: 'https://github.com/BolasLien' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bolaslien/' },
+  { label: 'Facebook', href: facebook },
+  { label: '技術 Blog', href: 'https://bolaslien.github.io/blog/' },
+  { label: 'bolaslien.com', href: 'https://bolaslien.com' },
+];
+---
+<footer class="foot gut" id="contact">
+  <div class="wrap">
+    <p class="big"><a href={facebook} target="_blank" rel="noopener">從 Facebook 聯絡我 ↗</a></p>
+    <div class="links">
+      {links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+    </div>
+    <div class="sign"><span>© 2026 Bolas Lien</span><span>台北</span></div>
+  </div>
+</footer>
+
+<style>
+.foot{padding-block:clamp(90px,14vw,180px) 40px}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4.5vw,3.6rem);line-height:.95;letter-spacing:-.03em;margin:0 0 36px}
+.big a{text-decoration:none;background:linear-gradient(var(--key),var(--key)) 0 100%/0 6px no-repeat;transition:background-size .5s var(--ease)}
+.big a:hover{background-size:100% 6px}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;font-family:var(--mono);font-size:13px}
+.links a{color:var(--dim);text-decoration:none}
+.links a:hover{color:var(--paper)}
+.sign{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:60px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+</style>

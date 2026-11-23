@@ -1,0 +1,18 @@
+<a class="skip" href="#works">跳到作品</a>
+<header class="top gut"><div class="row wrap">
+  <a href="#top">BOLAS LIEN</a>
+  <nav aria-label="主要"><a href="#works">作品</a><a href="#log">經歷</a><a href="#contact">聯絡</a></nav>
+</div></header>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);pointer-events:none;background:linear-gradient(var(--ink) 30%,rgba(11,14,23,0));transition:opacity .3s}
+.top .row{display:flex;justify-content:space-between;align-items:center;height:56px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#fff}
+.top a{pointer-events:auto;text-decoration:none}
+.top nav{display:flex;gap:22px}
+.top nav a{position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .35s var(--ease)}
+.top nav a:hover::after{right:0}
+@media (max-width:560px){
+  .top nav{gap:14px}
+}
+</style>

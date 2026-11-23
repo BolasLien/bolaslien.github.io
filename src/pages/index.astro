@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../features/shared/SiteHeader.astro';
+import SectionHeading from '../features/shared/SectionHeading.astro';
+import Hero from '../features/hero/Hero.astro';
+import FeaturedWorks from '../features/works/FeaturedWorks.astro';
+import WorkIndex from '../features/works/WorkIndex.astro';
+import Experience from '../features/experience/Experience.astro';
+import Contact from '../features/contact/Contact.astro';
+---
+<BaseLayout>
+  <SiteHeader />
+  <main id="top">
+    <Hero />
+    <section class="sec gut" id="works" aria-labelledby="works-h">
+      <div class="wrap">
+        <SectionHeading id="works-h" title="作品" range="2013 — 2026" />
+        <FeaturedWorks />
+        <WorkIndex />
+      </div>
+    </section>
+    <Experience />
+    <Contact />
+  </main>
+</BaseLayout>
+
+<style>
+.sec{padding-block:clamp(72px,12vw,150px) 0}
+</style>
