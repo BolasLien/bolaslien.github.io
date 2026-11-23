@@ -1,15 +1,16 @@
 ---
 import { kindLabel, projects } from './projects';
 
+// 預設顯示個人專案；沒有 JS 時按鈕不會動，所以先藏起篩選、列出全部作品，由 script 打開
+const defaultKey = 'own';
 const filters = [
-  { id: 'f-all', key: 'all', label: '全部' },
   { id: 'f-own', key: 'own', label: '個人專案' },
   { id: 'f-work', key: 'job', label: '公司專案' },
 ];
 ---
 <div class="index">
-  <div class="filters" role="group" aria-label="篩選作品">
-    {filters.map((f, i) => <button type="button" id={f.id} aria-pressed={i === 0 ? 'true' : 'false'} data-k={f.key}>{f.label}</button>)}
+  <div class="filters" role="group" aria-label="篩選作品" data-default={defaultKey} hidden>
+    {filters.map((f) => <button type="button" id={f.id} aria-pressed={f.key === defaultKey ? 'true' : 'false'} data-k={f.key}>{f.label}</button>)}
   </div>
   <ul class="idx" id="idx">
     {projects.map((p) => {
@@ -34,6 +35,7 @@ const filters = [
 
 <style>
 .index{margin-top:clamp(80px,10vw,130px)}
+.filters[hidden]{display:none}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .filters button{font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--dim);background:transparent;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:6px 12px;cursor:pointer;transition:color .2s,border-color .2s,transform .15s}
 .filters button:hover{color:var(--paper);border-color:var(--dim)}
@@ -63,15 +65,16 @@ const filters = [
 
 <script>
   // 作品篩選
+  const filterBar = document.querySelector<HTMLElement>('.filters');
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
   const rows = [...document.querySelectorAll<HTMLLIElement>('#idx li')];
-  for (const b of buttons) {
-    b.addEventListener('click', () => {
-      for (const x of buttons) x.setAttribute('aria-pressed', String(x === b));
-      const k = b.dataset.k;
-      for (const r of rows) r.hidden = !(k === 'all' || r.dataset.k === k);
-    });
-  }
+  const show = (k: string | undefined) => {
+    for (const x of buttons) x.setAttribute('aria-pressed', String(x.dataset.k === k));
+    for (const r of rows) r.hidden = r.dataset.k !== k;
+  };
+  for (const b of buttons) b.addEventListener('click', () => show(b.dataset.k));
+  show(filterBar?.dataset.default);
+  if (filterBar) filterBar.hidden = false;
 
   // 索引滑過時跟著游標的預覽
   const peek = document.getElementById('peek');

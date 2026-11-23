@@ -26,7 +26,7 @@ export const featuredWorks: FeaturedWork[] = [
   {
     title: 'Nextline',
     tags: '2026 · React · Cloudflare · MCP',
-    body: 'Linear 免費版快不夠用，就自己做一套。給一個人和幾個 AI agent 一起用的任務看板，從規劃到取代 Linear 大約兩天，現在已開源。',
+    body: '原本我的任務管理系統是用付費的服務，後來自己做一套來取代付費方案。看板上分清楚哪些事是我做、哪些交給 AI，每次開工都知道這張票是從哪來的。從規劃、開發，再到實際上線使用大約兩天，現在已開源。',
     slot: 'c-a',
     media: { kind: 'image', src: '/shots/nextline.jpg', alt: 'Nextline 看板畫面：Todo、In Progress、待驗收、Done 四欄', width: 1600, height: 1000 },
     links: [
