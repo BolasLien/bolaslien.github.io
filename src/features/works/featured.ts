@@ -70,4 +70,22 @@ export const featuredWorks: FeaturedWork[] = [
     media: { kind: 'usage' },
     links: [],
   },
+  {
+    title: 'ScanChat',
+    tags: '2026 · WebRTC P2P · Cloudflare · 可試用',
+    body: '電腦開網頁、手機掃 QR Code，兩台裝置就能像聊天視窗一樣直接互傳文字和照片。點對點加密直連不經過伺服器存檔，免安裝、免登入，關掉分頁就清空。',
+    slot: 'c-b',
+    media: {
+      kind: 'image',
+      src: '/shots/scanchat.jpg',
+      alt: 'ScanChat 官網首屏：掃描 QR Code，兩台裝置直接互傳文字和圖片',
+      width: 1440,
+      height: 900,
+      position: 'center',
+    },
+    links: [
+      { label: '線上使用 ↗', href: 'https://scanchat.bolaslien.com' },
+      { label: 'GitHub ↗', href: 'https://github.com/BolasLien/clipboard-share' },
+    ],
+  },
 ];

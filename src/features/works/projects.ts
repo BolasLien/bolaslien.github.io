@@ -22,7 +22,6 @@ export const kindLabel: Record<ProjectKind, string> = {
 export const projects: Project[] = [
   { year: '2026', title: 'small-pos', note: '朋友擺市集得背價格、用備忘錄記帳，做了一個手機 POS', kind: 'own', href: 'https://bolaslien.github.io/small-pos/' },
   { year: '2026', title: '番茄鐘 Vue 3', note: '五年前的 Vue 2 專案，用 AI 幾小時遷移完', kind: 'own', href: 'https://bolaslien.github.io/pomodoro/' },
-  { year: '2026', title: 'ScanChat', note: '掃碼即連的純網頁跨裝置點對點傳送窗，文字圖片直接傳、不存雲端', kind: 'own', href: 'https://scanchat.bolaslien.com' },
   { year: '2026', title: 'claude-code-status-line', note: 'Claude Code 的狀態列', kind: 'own', href: 'https://github.com/BolasLien/claude-code-status-line' },
   { year: '2026', title: 'skills', note: '我自己每天在用的 AI Skills', kind: 'own', href: 'https://github.com/BolasLien/skills' },
   { year: '2026', title: '點點印 主題募集', note: '一個人做完活動頁前台：登入、投稿、留言', kind: 'job' },
