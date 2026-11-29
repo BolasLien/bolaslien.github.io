@@ -12,6 +12,8 @@ export interface Project {
   href?: string;
   /** 滑過時跟著游標的預覽圖 */
   preview?: string;
+  /** 有多個連結時列在說明下方，各自可點；這種列本身不是連結 */
+  links?: { label: string; href: string }[];
 }
 
 export const kindLabel: Record<ProjectKind, string> = {
@@ -31,7 +33,11 @@ export const projects: Project[] = [
   { year: '2021', title: '露天 從 SVN 換到 Git', note: '寫流程文件、分階段推廣，兩個月全公司轉完，改用 CI/CD 部署，硬碟空間省 10 倍', kind: 'job' },
   { year: '2021', title: '技術部落格', note: '寫前端與工作心得，現在用 Astro', kind: 'own', href: 'https://bolaslien.github.io/blog/' },
   { year: '2020', title: '抽卡小遊戲', note: '只用 CSS 做的抽卡動畫', kind: 'own', href: 'https://bolaslien.github.io/css-card-game/', preview: '/shots/cardgame.jpg' },
-  { year: '2020', title: '小閣樓甜點電商', note: '職訓專題，一個人做前後端', kind: 'own', href: 'https://bolaslien.github.io/miniAttic-front-app/' },
+  { year: '2020', title: '小閣樓甜點電商', note: '職訓專題，一個人做前台、後台、API 三個 repo', kind: 'own', links: [
+    { label: '前台 ↗', href: 'https://bolaslien.github.io/miniAttic-front-app/' },
+    { label: '後台 ↗', href: 'https://bolaslien.github.io/miniAttic-back-app/' },
+    { label: 'Github ↗', href: 'https://github.com/BolasLien/miniAttic-api-server' },
+  ] },
   { year: '2020', title: '打殭屍遊戲', note: 'jQuery 做的關卡、分數、排行榜', kind: 'own', href: 'https://bolaslien.github.io/zombie-game/' },
   { year: '2020', title: '拜啵 Line 機器人', note: '查聖經經文的 Line 機器人', kind: 'own', href: 'https://github.com/BolasLien/line-bible-bot' },
   { year: '2018', title: 'Double Tap', role: '專案負責人', note: 'VR 遊戲，給遊戲機台', kind: 'job' },
