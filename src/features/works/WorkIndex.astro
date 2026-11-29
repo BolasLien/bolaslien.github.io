@@ -17,15 +17,13 @@ const filters = [
       const inner = (
         <Fragment>
           <span class="y">{p.year}</span>
-          <span class="t">{p.title}{p.role && <span class="role">{p.role}</span>}{p.note && <small>{p.note}</small>}{p.links && <span class="links">{p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</span>}</span>
+          <span class="t">{p.title}{p.role && <span class="role">{p.role}</span>}{p.note && <small>{p.note}</small>}{p.links && <span class="links">{p.links.map((l) => <a href={l.href} target="_blank" rel="noopener" data-img={l.preview}>{l.label}</a>)}</span>}</span>
           <span class="k2">{kindLabel[p.kind]}</span>
         </Fragment>
       );
       return (
         <li data-k={p.kind}>
-          {p.href && !p.links
-            ? <a href={p.href} target="_blank" rel="noopener" data-img={p.preview}>{inner}</a>
-            : <div class="na">{inner}</div>}
+          <div class="na">{inner}</div>
         </li>
       );
     })}
