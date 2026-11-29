@@ -85,7 +85,7 @@ export const featuredWorks: FeaturedWork[] = [
     },
     links: [
       { label: '線上使用 ↗', href: 'https://scanchat.bolaslien.com' },
-      { label: 'GitHub ↗', href: 'https://github.com/BolasLien/clipboard-share' },
+      { label: 'GitHub ↗', href: 'https://github.com/BolasLien/scanchat' },
     ],
   },
 ];
